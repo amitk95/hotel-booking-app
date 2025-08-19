@@ -1,0 +1,87 @@
+.toolbar {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	margin: 1rem 0 2rem;
+
+	label {
+		display: inline-flex;
+		gap: 0.5rem;
+		align-items: center;
+		input {
+			width: 5rem;
+			padding: 0.4rem 0.6rem;
+		}
+	}
+}
+
+.message {
+	margin-bottom: 1rem;
+	font-weight: 600;
+}
+
+.building {
+	display: grid;
+	grid-template-columns: 100px 1fr;
+	gap: 1rem;
+	align-items: start;
+}
+
+.stairwell {
+	height: 100%;
+	min-height: 402px;
+	border: 2px solid #666;
+	border-radius: 4px;
+}
+
+.floors {
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 10px;
+}
+
+.floor-row {
+	display: grid;
+	grid-template-columns: 40px 1fr;
+	align-items: center;
+	gap: 12px;
+}
+
+.floor-label {
+	font-weight: 600;
+	text-align: right;
+}
+
+.rooms {
+	display: grid;
+	grid-template-columns: repeat(10, 42px);
+	gap: 10px;
+}
+
+.room {
+	width: 38px;
+	height: 28px;
+	border: 2px solid #555;
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 11px;
+	user-select: none;
+}
+
+.room.free {
+	background: #fff;
+}
+
+.room.occupied {
+	background: #ddd;
+	opacity: 0.8;
+}
+
+.room.booked-now {
+	outline: 3px solid #4caf50;
+	background: #e8f5e9;
+}
+
+

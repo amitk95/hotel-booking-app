@@ -1,0 +1,29 @@
+<div class="toolbar">
+	<label>
+		<span>No of Rooms</span>
+		<input type="number" min="1" max="5" [ngModel]="requestedRooms()" (ngModelChange)="requestedRooms.set(+($event || 0))" />
+	</label>
+	<button (click)="onBook()" [disabled]="busy()">Book</button>
+	<button (click)="onReset()" [disabled]="busy()">Reset</button>
+	<button (click)="onRandom()" [disabled]="busy()">Random</button>
+</div>
+
+<div class="message" *ngIf="message()">{{ message() }}</div>
+
+<div class="building">
+	<div class="stairwell"></div>
+	<div class="floors">
+		@for (f of floors(); track f.floor) {
+			<div class="floor-row">
+				<div class="floor-label">F{{ f.floor }}</div>
+				<div class="rooms">
+					@for (r of f.rooms; track r.id) {
+						<div class="room" [class]="roomClasses(r)" [title]="r.roomNumber">{{ r.indexOnFloor }}</div>
+					}
+				</div>
+			</div>
+		}
+	</div>
+</div>
+
+
